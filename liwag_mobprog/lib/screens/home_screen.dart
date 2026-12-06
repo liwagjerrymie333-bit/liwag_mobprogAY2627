@@ -4,6 +4,7 @@ import '../constants.dart';
 import '../screens/newsfeed_screen.dart';
 import '../screens/notification_screen.dart';
 import '../widgets/custom_text.dart';
+import '../screens/profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -23,7 +24,7 @@ class _HomeScreenState extends State<HomeScreen> {
         shadowColor: FB_TEXT_COLOR_WHITE,
         elevation: 2,
         title: CustomText(
-          text: _selectedIndex == 0 ? APP_NAME : _selectedIndex == 1 ? 'Notifications' : 'Profile',
+          text: _selectedIndex == 0 ? APP_NAME : _selectedIndex == 1 ? 'Notifications' : PROFILE_NAME,
           fontSize: ScreenUtil().setSp(25),
           color: FB_PRIMARY,
           fontFamily: 'Klavika',
@@ -34,9 +35,7 @@ class _HomeScreenState extends State<HomeScreen> {
         children: const <Widget>[
           NewsFeedScreen(),
           NotificationScreen(),
-          Center(
-            child: Text('Profile'),
-          ),
+          ProfileScreen(),
         ],
         onPageChanged: (page) {
           setState(() {

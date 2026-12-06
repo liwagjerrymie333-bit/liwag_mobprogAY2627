@@ -4,7 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'custom_text.dart';
 
-class NewsFeedCard extends StatelessWidget {
+class PostCard extends StatelessWidget {
   final String userName;
   final String postContent;
   final String date;
@@ -14,7 +14,7 @@ class NewsFeedCard extends StatelessWidget {
   final String? imagePath;
   final String avatarPath;
 
-  const NewsFeedCard({
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
@@ -25,6 +25,72 @@ class NewsFeedCard extends StatelessWidget {
     this.avatarPath = '',
     required this.date,
   });
+
+  // True when the path is a web link, false when it is an asset file.
+  bool _isNetwork(String path) => path.startsWith('http');
+
+  // Builds a small round picture. Works for web links and asset files.
+  // Shows a person icon when the value is empty or the picture cannot load.
+  Widget _buildRoundImage(String path, double size) {
+    const Widget fallback = Icon(Icons.person);
+
+    if (path.isEmpty) {
+      return fallback;
+    }
+
+    return ClipOval(
+      child: SizedBox(
+        width: size,
+        height: size,
+        child: _isNetwork(path)
+            ? Image.network(
+                path,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) => fallback,
+              )
+            : Image.asset(
+                path,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) => fallback,
+              ),
+      ),
+    );
+  }
+
+  // Builds the big post picture. Works for web links and asset files.
+  Widget _buildPostImage(String? path) {
+    final double height = ScreenUtil().setHeight(200);
+
+    // Grey box shown when the picture cannot be loaded.
+    final Widget fallback = Container(
+      width: double.infinity,
+      height: height,
+      color: Colors.grey[300],
+      child: const Icon(Icons.image, color: Colors.grey, size: 50),
+    );
+
+    // No path given: use the default post picture.
+    final String finalPath =
+        (path == null || path.isEmpty) ? 'assets/images/post.png' : path;
+
+    if (_isNetwork(finalPath)) {
+      return Image.network(
+        finalPath,
+        width: double.infinity,
+        height: height,
+        fit: BoxFit.cover,
+        errorBuilder: (context, error, stackTrace) => fallback,
+      );
+    }
+
+    return Image.asset(
+      finalPath,
+      width: double.infinity,
+      height: height,
+      fit: BoxFit.cover,
+      errorBuilder: (context, error, stackTrace) => fallback,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -38,12 +104,7 @@ class NewsFeedCard extends StatelessWidget {
             // Top part: profile picture, name, date
             Row(
               children: [
-                avatarPath.isEmpty
-                    ? const Icon(Icons.person)
-                    : CircleAvatar(
-                        radius: ScreenUtil().setWidth(16),
-                        backgroundImage: AssetImage(avatarPath),
-                      ),
+                _buildRoundImage(avatarPath, ScreenUtil().setWidth(32)),
                 SizedBox(width: ScreenUtil().setWidth(10)),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -86,13 +147,7 @@ class NewsFeedCard extends StatelessWidget {
             SizedBox(height: ScreenUtil().setHeight(5)),
 
             // Image area
-            if (hasImage)
-              Image.asset(
-                imagePath ?? 'assets/images/post.png',
-                width: double.infinity,
-                height: ScreenUtil().setHeight(200),
-                fit: BoxFit.cover,
-              ),
+            if (hasImage) _buildPostImage(imagePath),
 
             // Like, Comment, Share buttons
             Row(
@@ -132,10 +187,10 @@ class NewsFeedCard extends StatelessWidget {
               ],
             ),
 
-            // Write a comment box
+            // Write a comment box (shows your own profile picture)
             Row(
               children: [
-                const Icon(Icons.person),
+                _buildRoundImage(PROFILE_PICTURE, ScreenUtil().setWidth(26)),
                 SizedBox(width: ScreenUtil().setWidth(10)),
                 Container(
                   padding: EdgeInsets.fromLTRB(ScreenUtil().setSp(10), 0, 0, 0),

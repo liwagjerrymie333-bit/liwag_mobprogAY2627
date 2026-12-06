@@ -1,7 +1,6 @@
-
 import 'package:flutter/material.dart';
 
-import '../widgets/newsfeed_card.dart';
+import '../widgets/post_card.dart';
 
 class NewsFeedScreen extends StatelessWidget {
   const NewsFeedScreen({super.key});
@@ -11,7 +10,7 @@ class NewsFeedScreen extends StatelessWidget {
     return ListView(
       children: [
         // POST 1
-        NewsFeedCard(
+        PostCard(
           userName: 'Jm Liwag',
           postContent: 'hey guys, just got on Facebook add me',
           numOfLikes: 130,
@@ -21,10 +20,10 @@ class NewsFeedScreen extends StatelessWidget {
           avatarPath: 'assets/images/profile.png',
         ),
 
-        // POST 2
-        NewsFeedCard(
+        // POST 2 (network post image)
+        PostCard(
           userName: 'Jm Liwag',
-          postContent: 'Successful event with my effs',
+          postContent: 'successful event with my effs',
           numOfLikes: 150,
           numOfComments: 55,
           date: 'February 3',
@@ -33,19 +32,19 @@ class NewsFeedScreen extends StatelessWidget {
           avatarPath: 'assets/images/profile.png',
         ),
 
-        // POST 3
-        NewsFeedCard(
-          userName: 'Cindy Mae Liwag',
+        // POST 3 (network avatar)
+        PostCard(
+          userName: 'Cindy Mendoza',
           postContent: 'just woke up, wtg?',
           numOfLikes: 85,
           numOfComments: 12,
           date: 'February 15',
           hasImage: false,
-          avatarPath: 'assets/images/pussy.png',
+          avatarPath: 'assets/images/cindy.png',
         ),
 
         // POST 4
-        NewsFeedCard(
+        PostCard(
           userName: 'Jade Ashley Bino',
           postContent: 'love my cat so much <3',
           numOfLikes: 200,
@@ -56,19 +55,19 @@ class NewsFeedScreen extends StatelessWidget {
           avatarPath: 'assets/images/jade.png',
         ),
 
-        // POST 5
-        NewsFeedCard(
-          userName: 'Angela Lagto',
+        // POST 5 (empty avatar: shows the fallback person icon)
+        PostCard(
+          userName: 'Bela Marie Bolano',
           postContent: 'Keep smiling even when times are tough :)',
           numOfLikes: 95,
           numOfComments: 18,
           date: 'April 17',
           hasImage: false,
-          avatarPath: 'assets/images/seattle.png',
+          avatarPath: 'assets/images/bela.jpeg',
         ),
 
         // POST 6
-        NewsFeedCard(
+        PostCard(
           userName: 'Andrew De Leon',
           postContent: 'Feeling blessed.',
           numOfLikes: 175,
@@ -80,8 +79,8 @@ class NewsFeedScreen extends StatelessWidget {
         ),
 
         // POST 7
-        NewsFeedCard(
-          userName: 'Uncle Dogs',
+        PostCard(
+          userName: 'Butch',
           postContent: 'Tutok mo yung camera kay Uncle Dogs!',
           numOfLikes: 110,
           numOfComments: 25,
@@ -91,7 +90,7 @@ class NewsFeedScreen extends StatelessWidget {
         ),
 
         // POST 8
-        NewsFeedCard(
+        PostCard(
           userName: 'Sophia Abegail Dumlan',
           postContent: 'Felt cute, might delete later.',
           numOfLikes: 250,
@@ -103,9 +102,9 @@ class NewsFeedScreen extends StatelessWidget {
         ),
 
         // POST 9
-        NewsFeedCard(
+        PostCard(
           userName: 'Jhedy Mae Razon',
-          postContent: 'Look at my lollipop guys!',
+          postContent: 'Roblox for life!',
           numOfLikes: 75,
           numOfComments: 10,
           date: 'June 2',
@@ -114,9 +113,9 @@ class NewsFeedScreen extends StatelessWidget {
         ),
 
         // POST 10
-        NewsFeedCard(
-          userName: 'Shaira Maullon',
-          postContent: 'Love my family so much!',
+        PostCard(
+          userName: 'Shaira Mae Liwag',
+          postContent: 'luv my family!',
           numOfLikes: 300,
           numOfComments: 80,
           date: 'June 17',
